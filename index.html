@@ -487,7 +487,8 @@ async function sincronizarHora() {
     const t1 = Date.now();
     const fecha = r.headers.get('date');
     if (!fecha) return;
-    const servidor = Date.parse(fecha) + (parseInt(r.headers.get('age') || '0', 10) || 0) * 1000;
+    // En GitHub Pages el encabezado Date ya trae la hora de entrega (no se le suma Age)
+    const servidor = Date.parse(fecha);
     if (!isFinite(servidor)) return;
     const dif = servidor - (t0 + t1) / 2;
     const nuevo = Math.abs(dif) > 120000 ? dif : 0;
